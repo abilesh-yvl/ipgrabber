@@ -13,7 +13,8 @@ app.post("/continue", (req, res) => {
         return res.status(400).send("Consent required.");
     }
 
-    const ip = req.ip;
+    const ip = req.get("X-Real-IP");
+    console.log("Visitor IP:", ip);
 
     console.log("Visitor IP:", ip);
     console.log("Time:", new Date().toISOString());
