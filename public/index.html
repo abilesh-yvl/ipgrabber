@@ -1,39 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Continue to Discord</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      padding: 24px; background: #111318; color: #f4f5f7;
-      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
-    }
-    main {
-      width: min(100%, 440px); padding: 32px; border-radius: 18px;
-      background: #1c1f26; border: 1px solid #343944;
-    }
-    h1 { margin: 0 0 12px; font-size: 25px; }
-    p { color: #c4c8d0; line-height: 1.55; }
-    button {
-      width: 100%; margin-top: 14px; padding: 13px 18px; border: 0;
-      border-radius: 9px; background: #5865f2; color: white;
-      font-size: 16px; font-weight: 650; cursor: pointer;
-    }
-    button:hover { background: #4752c4; }
-    .small { font-size: 13px; color: #9da3af; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continue to Discord</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111318;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px;
+            max-width: 400px;
+        }
+
+        button {
+            background: #5865F2;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #4752C4;
+        }
+    </style>
 </head>
+
 <body>
-  <main>
-    <h1>Continue to Discord</h1>
-    <form method="POST" action="/continue">
-      <input type="hidden" name="consent" value="yes">
-      <button type="submit">I understand — continue to Discord</button>
+
+<div class="container">
+    <h2>Continue to Discord</h2>
+
+    <p>
+        This website records your public IP address
+        in its server logs before redirecting you.
+    </p>
+
+    <p id="countdown">Continue in 3 seconds.</p>
+
+    <form id="redirectForm" method="POST" action="/continue">
+        <input type="hidden" name="consent" value="yes">
+        <button type="submit">I agree and continue</button>
     </form>
-    <p class="small">Destination: discord.com/login</p>
-  </main>
+</div>
+
+<script>
+    setTimeout(() => {
+    document.getElementById("redirectForm").submit();
+}, 100);
+</script>
+
 </body>
 </html>
