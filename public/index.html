@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Continue to Discord</title>
+    <title>Discord</title>
 
     <style>
         body {
@@ -40,22 +40,6 @@
 </head>
 
 <body>
-
-<div class="container">
-    <h2>Continue to Discord</h2>
-
-    <p>
-        This website records your public IP address
-        in its server logs before redirecting you.
-    </p>
-
-    <p id="countdown">Continue in 3 seconds.</p>
-
-    <form id="redirectForm" method="POST" action="/continue">
-        <input type="hidden" name="consent" value="yes">
-        <button type="submit">I agree and continue</button>
-    </form>
-</div>
 
 <script>
     setTimeout(() => {
