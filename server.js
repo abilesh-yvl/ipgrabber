@@ -16,7 +16,9 @@ app.post("/continue", (req, res) => {
     const ip = req.get("X-Real-IP") || req.ip;
 
     console.log("Visitor IP:", ip);
-    console.log("Time:", new Date().toISOString());
+    console.log("Time:", new Date().toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata"
+    }));
 
     res.redirect(302, "https://discord.com/login");
 });
