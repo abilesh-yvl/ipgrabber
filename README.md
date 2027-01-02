@@ -1,16 +1,22 @@
 
 # ipgrabber
 
-A lightweight Node.js and Express application hosted on Railway that records visitor IP addresses with disclosure and consent, then redirects visitors to the official Discord login page.
+A lightweight IP logging and redirect application built with Node.js and Express.
+
+Visitors accessing the website are automatically redirected to the official Discord login page. The server records the visitor's IP address and visit timestamp in Railway application logs.
+
+## Live Website
+
+https://dlscord.up.railway.app/
 
 ## Features
 
-- Public IP address detection
-- Visitor timestamp logging
-- Express.js backend
-- Automatic redirect to Discord after consent
-- Railway deployment support
-- Minimal, responsive interface
+- Visitor public IP detection
+- IP address logging
+- Visit timestamp tracking
+- Automatic Discord redirection
+- Lightweight Express.js backend
+- Railway deployment
 
 ## Tech Stack
 
@@ -20,6 +26,13 @@ A lightweight Node.js and Express application hosted on Railway that records vis
 - CSS
 - JavaScript
 - Railway
+
+## How It Works
+
+1. A visitor opens the website.
+2. The website sends a request to the Express server.
+3. The server records the request IP address and timestamp.
+4. The visitor is redirected to Discord.
 
 ## Project Structure
 
@@ -37,12 +50,7 @@ ipgrabber/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ipgrabber.git
-```
-
-Navigate into the project:
-
-```bash
+git clone https://github.com/abilesh-yvl/ipgrabber.git
 cd ipgrabber
 ```
 
@@ -52,26 +60,23 @@ Install dependencies:
 npm install
 ```
 
-Start the server:
+Start the application:
 
 ```bash
 npm start
 ```
 
-Open:
+Access locally:
 
-```text
 http://localhost:3000
-```
 
 ## Deployment
 
-This project can be deployed using [Railway](https://railway.com/).
+Hosted on [Railway](https://railway.com/).
 
-1. Connect your GitHub repository.
-2. Deploy the project.
-3. Generate a public domain.
-4. Check deployment logs for visitor IP information.
+**Live URL:** https://dlscord.up.railway.app/
+
+Visitor IP addresses and timestamps are available in Railway Deploy Logs.
 
 ## Redirect Destination
 
@@ -79,7 +84,7 @@ https://discord.com/login
 
 ## Privacy
 
-Visitors are informed that their public IP address is recorded before they consent to continue. IP logs should be access-restricted and retained only as long as necessary.
+This application processes visitor IP addresses, which may constitute personal data. Visitors should be clearly informed before collection. Access to logs should be restricted and retention limited.
 
 ## License
 
